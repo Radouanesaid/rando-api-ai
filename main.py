@@ -1,13 +1,24 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from langfuse.langchain import CallbackHandler
 from pydantic import BaseModel
 
 from chains import rag
 from chains.whatsapp_message import whatsapp_message_chain
+from config import APP_ENV
 
 langfuse_handler = CallbackHandler()
 
 app = FastAPI(title="api-ai")
+
+# En local seulement : autorise le front à appeler l'API depuis le navigateur
+if APP_ENV == "local":
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:3000"],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
 
 
 @app.get("/health")

@@ -36,7 +36,6 @@ _Dernière mise à jour : 26 décembre 2026._
 
 ### 🔲 À faire
 
-- **Connecter le site** : aucun appel n'existe encore côté front
 - **Protéger l'API** : pas d'authentification ni de limite de requêtes, donc à ne pas exposer telle quelle
 - **Gérer les erreurs** des services externes (Groq, Gemini)
 - **Déployer** : pas de Dockerfile, pas de CI/CD, l'API tourne uniquement en local
@@ -206,16 +205,12 @@ Réponse :
 
 ## Connexion avec le site
 
-**État : pas connecté.**
+**État : connecté en local**, branche `connect-front-to-back` des deux repos.
 
-```
-Navigateur ──► route serveur Nuxt (/api/ai/*) ──► cette API
-```
+- **Chatbot et bouton « Envoyer lien » :** le navigateur appelle l'API en direct. CORS autorise `http://localhost:3000`, seulement si `APP_ENV=local`.
+- **Bouton « Prévisualiser » du calendrier :** passe par une route serveur Nuxt (`/api/ai/*`).
 
-Ordre prévu :
-
-1. **Message WhatsApp :** remplacer le texte construit en dur dans le calendrier du site.
-2. **Chatbot :** créer l'interface, puis appeler `/ask`.
+Avant toute mise en ligne, l'API doit être protégée : elle n'a pas d'authentification.
 
 ## Tester
 
